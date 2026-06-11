@@ -6,9 +6,9 @@
 
 #+title: Taller — Máquina IAS / Von Neumann
 #+subtitle: ICCD332 Arquitectura de Computadores
-#+author: [Nombres de los integrantes del grupo]
-#+email: lenin.falconi@epn.edu.ec
-#+date: [Fecha de entrega]
+#+author: Erick Chicaiza \( \\ \) Tiffany Montaluisa \( \\ \) Christian Cuaspa \( \\ \) Alex Flores
+#+email: erick.chicaiza01@epn.edu.ec
+#+date: 2026-06-11
 #+language: es
 #+creator: Emacs 27.1 (Org mode 9.7.5)
 #+cite_export: biblatex
@@ -115,21 +115,21 @@ sobre las palabras clave.
     00000010 & 0x02       &  LOAD M(X)        & $[AC]\leftarrow[X]$\\
     00000011 & 0x03       &  LOAD |M(X)|      &
                                                 $[AC]\leftarrow|[X]|$\\
-    00000100 & 0x04       &  LOAD |M(x)|      & $[]\leftarrow[]$\\
-    00001101 & 0x0D       &  JUMP M(X,0:19)   & $[]\leftarrow[]$\\
-    00001110 & 0x0E       &  JUMP M(X,20:39)  & $[]\leftarrow[]$\\
-    00001111 & 0x0F       &  JUMP + M(X,0:19) & $[]\leftarrow[]$\\
-    00010000 & 0x10       &  JUMP + M(X,20:39)& $[]\leftarrow[]$\\
-    00000101 & 0x05       &  ADD M(X)         & $[]\leftarrow[]$\\
-    00000111 & 0x07       &  ADD |M(X)|       & $[]\leftarrow[]$\\
-    00000110 & 0x06       &  SUB M(X)         & $[]\leftarrow[]$\\
-    00001000 & 0x08       &  SUB |M(X)|       & $[]\leftarrow[]$\\
-    00001011 & 0x0B       &  MUL M(X)         & $[]\leftarrow[]$\\
-    00001100 & 0x0C       &  DIV M(X)         & $[]\leftarrow[]$\\
-    00010100 & 0x14       &  LSH              & $[]\leftarrow[]$\\
-    00010101 & 0x15       &  RSH              & $[]\leftarrow[]$\\
-    00010010 & 0x12       &  STOR M(X,8:19)   & $[]\leftarrow[]$\\
-    00010011 & 0x17       &  STOR M(X,28:39)  & $[]\leftarrow[]$\\
+    00000100 & 0x04       &  LOAD -|M(x)|     & $[AC]\leftarrow-|[X]|$\\
+    00001101 & 0x0D       &  JUMP M(X,0:19)   & $[PC]\leftarrow[X] (inst. izq.)$\\
+    00001110 & 0x0E       &  JUMP M(X,20:39)  & $[PC]\leftarrow[X] (inst. der.)$\\
+    00001111 & 0x0F       &  JUMP + M(X,0:19) & $Si AC \geq 0 : [PC]\leftarrow[X] (izq.)$\\
+    00010000 & 0x10       &  JUMP + M(X,20:39)& $Si AC \geq 0 : [PC]\leftarrow[X] (der.)$\\
+    00000101 & 0x05       &  ADD M(X)         & $[AC]\leftarrow[AC] + [X]$\\
+    00000111 & 0x07       &  ADD |M(X)|       & $[AC]\leftarrow[AC] + |[X]|$\\
+    00000110 & 0x06       &  SUB M(X)         & $[AC]\leftarrow[AC] - [X]$\\
+    00001000 & 0x08       &  SUB |M(X)|       & $[AC]\leftarrow[AC] - |[X]|$\\
+    00001011 & 0x0B       &  MUL M(X)         & $[AC, MQ]\leftarrow[MQ] \times [X]$\\
+    00001100 & 0x0C       &  DIV M(X)         & $[MQ]\leftarrow[AC] / [X]$\\
+    00010100 & 0x14       &  LSH              & $[AC]\leftarrow[AC] \times 2$\\
+    00010101 & 0x15       &  RSH              & $[AC]\leftarrow[AC] / 2$\\
+    00010010 & 0x12       &  STOR M(X,8:19)   & $[X]_{8:19}\leftarrow[AC]_{28:39}$\\
+    00010011 & 0x17       &  STOR M(X,28:39)  & $[X]_{28:39}\leftarrow[AC]_{28:39}$\\
     \hline
   \end{tabular}
 \end{table}
